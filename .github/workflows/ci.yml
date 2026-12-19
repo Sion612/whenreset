@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium --no-shell
+      - run: npm run test:e2e
+      - name: Check archives and calculate file hashes
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          (cd artifacts && sha256sum --check *.zip.sha256)
+          sha256sum WhenReset.html WhenReset-offline.html artifacts/*.zip > SHA256SUMS.txt
+      - name: Save tested calculators and extensions
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v7
+        with:
+          name: whenreset-${{ github.sha }}
+          if-no-files-found: error
+          path: |
+            WhenReset.html
+            WhenReset-offline.html
+            artifacts/*.zip
+            artifacts/*.zip.sha256
+            SHA256SUMS.txt
+            LICENSE

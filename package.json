@@ -1,0 +1,30 @@
+{
+  "name": "whenreset",
+  "version": "0.2.0-preview.5",
+  "private": true,
+  "description": "Local Codex reset times with an automatic community announcement clock and an offline edition.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "index:posts": "vite-node scripts/index-posts.ts",
+    "test": "vitest run",
+    "build": "vite build && vite build --mode options && vite build --mode tool && vite build --mode offline && vite build --mode demo && node scripts/package.mjs",
+    "demo": "npm run build && node -e \"console.log('Open preview/index.html in a browser.')\"",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@js-temporal/polyfill": "^0.5.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/chrome": "^0.1.0",
+    "@types/node": "^24.0.0",
+    "fflate": "0.8.3",
+    "jsdom": "26.1.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vitest": "3.2.7"
+  }
+}

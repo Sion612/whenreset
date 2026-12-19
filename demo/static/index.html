@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src 'none'">
+  <title>WhenReset · 本地演示</title>
+  <link rel="icon" href="icon128.png">
+  <link rel="stylesheet" href="demo.css">
+  <script defer src="demo.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <div class="brand"><img src="icon128.png" width="34" height="34" alt="">WhenReset<span data-en="Local demo">本地演示</span></div>
+      <button id="lang" type="button">English</button>
+      <label class="toggle"><span data-en="Labels">显示时间标签</span><input type="checkbox" id="enabled" role="switch" checked></label>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1 data-en="Reset time">额度重置时间</h1>
+        <p data-en="Change the zone or example to compare the local time with the original notice.">切换时区或示例，对照原提示查看当地时间。</p>
+      </div>
+      <label class="picker">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg>
+        <select id="zone" aria-label="显示时区" data-aria="Time zone">
+          <option value="Europe/London" data-en="London · Europe/London">伦敦 · Europe/London</option>
+          <option value="Asia/Shanghai" data-en="Shanghai · Asia/Shanghai">上海 · Asia/Shanghai</option>
+          <option value="Asia/Kolkata" data-en="Kolkata · Asia/Kolkata">加尔各答 · Asia/Kolkata</option>
+          <option value="Asia/Kathmandu" data-en="Kathmandu · Asia/Kathmandu">加德满都 · Asia/Kathmandu</option>
+          <option value="America/New_York" data-en="New York · America/New_York">纽约 · America/New_York</option>
+          <option value="Australia/Sydney" data-en="Sydney · Australia/Sydney">悉尼 · Australia/Sydney</option>
+          <option value="UTC" data-en="UTC">协调世界时 · UTC</option>
+        </select>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </label>
+    </div>
+    <div class="layout">
+      <section class="feature" aria-label="5 小时窗口重置时间" data-aria="5-hour reset">
+        <div class="feature-title">
+          <div><span id="city"></span><span class="clock-label" data-en="Reset time">重置时刻</span></div>
+          <span class="offset" id="offset"></span>
+        </div>
+        <div class="clock-wrap">
+          <svg viewBox="0 0 260 260" aria-hidden="true" id="dial">
+            <circle cx="130" cy="130" r="118" stroke="#538a7b" stroke-width=".7" fill="none"/>
+            <g id="ticks"></g>
+            <path id="hand" d="M130 8v8" stroke="#ffc47f" stroke-width="3" stroke-linecap="round"/>
+            <circle id="pin" cx="130" cy="12" r="5" fill="#ffc47f"/>
+          </svg>
+          <div class="center">
+            <div id="day"></div>
+            <time id="time"></time>
+            <span id="delta"></span>
+          </div>
+        </div>
+        <div class="distance"><span data-en="From now">距今</span><strong id="distance" role="timer"></strong></div>
+        <div class="reference"><span data-en="5-hour window">5 小时窗口</span><span id="reference"></span></div>
+      </section>
+      <section data-testid="codex-usage-panel" class="panel">
+        <div class="panel-title">
+          <h2 data-en="Your usage">个人用量</h2>
+          <div class="scenarios" role="group" aria-label="时间示例" data-aria="Time examples">
+            <button type="button" data-case="july" aria-pressed="true" data-en="Midnight">跨日</button>
+            <button type="button" data-case="spring" aria-pressed="false" data-en="Spring">春季跳时</button>
+            <button type="button" data-case="autumn" aria-pressed="false" data-en="Fall">秋季回拨</button>
+            <button type="button" data-case="upcoming" aria-pressed="false" data-en="Upcoming">即将重置</button>
+          </div>
+        </div>
+        <section class="window" data-window="5-hour">
+          <div class="usage"><h3 data-en="5-hour window">5 小时窗口</h3><span><span data-en="Left">剩余</span> <b>72%</b></span></div>
+          <progress max="100" value="72" aria-label="5 小时窗口剩余" data-aria="5-hour remaining"></progress>
+          <p id="first">Resets at <time></time></p>
+        </section>
+        <section class="window" data-window="weekly">
+          <div class="usage"><h3 data-en="Weekly window">每周窗口</h3><span><span data-en="Left">剩余</span> <b>38%</b></span></div>
+          <progress max="100" value="38" aria-label="每周窗口剩余" data-aria="Weekly remaining"></progress>
+          <p id="second"></p>
+        </section>
+      </section>
+    </div>
+    <section class="examples">
+      <h2 data-en="Other notices">其他提示</h2>
+      <div data-testid="codex-limit-alert" role="alert" data-window="estimate">
+        <span class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M12 10v4l3 2M10 2h4m-2 0v4m6 1 2-2"/></svg></span>
+        <h3 data-en="Countdown">倒计时</h3><p>Resets in 2h 15m</p>
+      </div>
+      <div data-testid="codex-limit-alert" role="alert" data-window="missing">
+        <span class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.85c-1 .3-1 .9-1 2M12 17h.01"/></svg></span>
+        <h3 data-en="Missing data">信息不足</h3><p data-en="Resets at 9 PM">额度将于 9 PM 重置</p>
+      </div>
+    </section>
+    <footer>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v1"/></svg><span data-en="Synthetic data only. No login or network required.">仅使用合成数据，无需登录或联网。</span></span>
+      <span data-en="WhenReset v0.2 preview">WhenReset &nbsp; v0.2 预览版</span>
+    </footer>
+  </main>
+</body>
+</html>

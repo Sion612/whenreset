@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'">
+  <title>Synthetic quota view</title>
+</head>
+<body>
+  <main>
+    <section id="short"><h3>5-hour usage limit</h3>
+      <div role="progressbar" aria-valuenow="30"></div>
+      <p>Resets in 2h 15m</p>
+    </section>
+    <section id="week"><div><strong>每周用量上限</strong></div>
+      <progress max="100" value="10"></progress>
+      <p>额度将于 <time datetime="2026-12-19T20:00:00Z">20:00</time> 重置</p>
+    </section>
+    <section id="decoy"><h3>Website status</h3>
+      <progress value="19" max="100"></progress><p>Resets in 1h</p>
+    </section>
+    <article><section><h3>5-hour limit</h3><progress></progress><p>Resets in 2h 15m</p></section></article>
+  </main>
+</body>
+</html>

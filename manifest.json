@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "WhenReset",
+  "version": "0.2.0.5",
+  "version_name": "0.2.0-preview.5",
+  "description": "Local reset times and countdowns for Codex usage notices. Optional public announcements in the calculator.",
+  "minimum_chrome_version": "116",
+  "permissions": ["storage"],
+  "optional_host_permissions": ["https://tibo.cc/*"],
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_title": "WhenReset",
+    "default_popup": "options.html"
+  },
+  "options_page": "options.html",
+  "content_scripts": [{
+    "matches": ["https://chatgpt.com/*"],
+    "run_at": "document_idle",
+    "all_frames": false,
+    "js": ["content.js"],
+    "css": ["labels.css"]
+  }],
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; connect-src https://tibo.cc/api/v1/status https://tibo.cc/api/v1/resets https://publish.x.com/oembed https://api.fxtwitter.com/2/status/; base-uri 'none'; form-action 'none'"
+  }
+}

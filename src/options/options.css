@@ -1,0 +1,35 @@
+* { box-sizing: border-box; }
+:root { font: 14px/1.55 system-ui, "Microsoft YaHei", sans-serif; color: #163931; background: #f4f7f5; }
+body { margin: 0; min-width: 356px; }
+main { width: min(100%, 398px); background: white; padding: 22px 24px; margin: auto; }
+header, .top, .auto { display: flex; align-items: center; gap: 10px; }
+header strong { font-size: 18px; font-weight: 680; letter-spacing: -0.65px; }
+#language { width:auto; margin:0 0 0 auto; font-size:13px; font-weight:600; padding:5px 12px; color:#115949; background:#eef4ef; border-radius:9px; }
+#language:hover {background:#dfefe6}
+.face { margin: 23px 0; padding: 18px 21px; background: #0b4d43; color: white; border-radius: 16px; }
+.top { font-size: 12px; color: #bce0d3; justify-content: space-between; }
+.dot { width: 8px; height: 8px; background: #ffbb69; border-radius: 50%; }
+time { display: block; font-size: 44px; font-weight: 540; letter-spacing: -1.5px; line-height: 1.42; font-variant-numeric: tabular-nums; }
+#place { font-size: 13px; color: #e9fff6; overflow-wrap: anywhere; }
+label { display: block; font-weight: 550; font-size: 13px; }
+.auto { font-size: 14px; cursor: pointer; justify-content: space-between; margin-bottom: 19px; }
+#auto { flex-shrink: 0; appearance: none; margin: 0; padding: 3px; border-radius: 20px; width: 40px; height: 24px; background: #6e8079; cursor: pointer; }
+#auto::before { content: ""; display: block; width: 18px; height: 18px; border-radius: 50%; background: white; }
+#auto:checked { background: #087362; }
+#auto:checked::before { transform: translateX(16px); }
+#zone, button { font: inherit; width: 100%; border-radius: 9px; padding: 10px 13px; }
+#zone { margin-top: 7px; border: 1px solid #b8cac5; color: inherit; }
+#zone:disabled { background: #f5f7f6; color: #61746d; border-color: #e3eae7; }
+button { border: none; background: #0b6255; color: white; cursor: pointer; margin-top: 20px; font-weight: 600; }
+button:hover { background: #084b42; }
+button:disabled { opacity: 0.65; }
+:focus-visible { outline: 3px solid #d98634; outline-offset: 2px; }
+#status { font-size: 13px; color: #0b6255; text-align: center; }
+#status:not(:empty) { padding-top: 9px; }
+#status.error { color: #993f20; }
+footer { font-size: 12px; color: #5b7069; text-align: center; margin-top: 17px; }
+#tool { display: block; text-align: center; color: #0b6255; font-weight: 600; margin: 13px auto 0; text-underline-offset: 3px; }
+@media (min-width: 480px) {
+  body { display: grid; min-height: 100vh; padding: 24px; }
+  main { margin: auto; border-radius: 22px; box-shadow: 0 10px 40px #14382d0d; border: 1px solid #dfe9e5; padding: 28px; }
+}

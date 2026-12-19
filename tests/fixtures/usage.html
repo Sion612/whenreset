@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'">
+  <title>Synthetic usage fixture</title>
+</head>
+<body>
+  <section data-testid="codex-usage-panel">
+    <section data-window="five" data-cycle="one">
+      <h3>5-hour limit</h3>
+      <p id="first">Resets at <time datetime="2026-07-01T23:30Z">23:30</time></p>
+    </section>
+    <section data-window="week" data-cycle="one">
+      <h3>Weekly limit</h3>
+      <p id="second">额度将于 2026-12-19T20:00Z 重置</p>
+    </section>
+  </section>
+  <aside id="limit" role="alert" data-testid="codex-limit-alert">
+    <p>Resets at 9 PM</p>
+  </aside>
+  <div id="blocked">
+    <article data-testid="conversation-turn-1">
+      <section data-testid="codex-usage-card"><p>Resets at 2026-12-19T20:00Z</p></section>
+    </article>
+    <pre data-testid="codex-usage-card"><code>Resets at 2026-12-19T20:00Z</code></pre>
+    <div role="textbox" data-testid="codex-usage-panel">Resets in 3h</div>
+    <div contenteditable="true"><div data-testid="codex-usage-card">Resets in 5m</div></div>
+    <div role="alert">Resets at 2026-12-19T20:00Z</div>
+    <p>Resets at 2026-12-19T20:00Z</p>
+  </div>
+</body>
+</html>

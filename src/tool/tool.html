@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>WhenReset · 重置时间</title>
+  <link rel="icon" href="icon128.png">
+  <link rel="stylesheet" href="tool.css">
+  <script defer src="tool.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <div class="brand"><img width="34" height="34" src="icon128.png" alt="">WhenReset <small id="build">__PREVIEW__</small></div>
+      <div class="languages" role="group" aria-label="语言" data-aria="Language">
+        <button type="button" data-lang="zh" lang="zh-CN">中文</button>
+        <button type="button" data-lang="en" lang="en">English</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <h1 data-en="Reset time">额度重置时间</h1>
+      <label class="picker">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg>
+        <select id="target" aria-label="显示时区" data-aria="Display time zone"></select>
+      </label>
+    </div>
+    <div class="layout">
+      <section class="feature" aria-label="当地时间与倒计时" data-aria="Local time and countdown">
+        <div class="row"><h2 id="face-title"></h2><span id="offset"></span></div>
+        <div class="dial">
+          <svg viewBox="0 0 260 260" aria-hidden="true" class="ring">
+            <circle cx="130" cy="130" r="118" stroke="#5c9687" stroke-width=".7" fill="none"/>
+            <g id="ticks"></g>
+            <g id="hand" fill="#ffc47f">
+              <path d="M130 8v8" stroke="#ffc47f" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="130" cy="12" r="5"/>
+            </g>
+          </svg>
+          <div class="center">
+            <div id="day"></div><time id="clock"></time><span id="day-hint"></span>
+          </div>
+        </div>
+        <div class="row detail"><span id="distance-label"></span><strong id="distance" role="timer"></strong></div>
+        <div class="row ref"><span id="ref-label"></span><span id="zone-name"></span></div>
+      </section>
+      <section class="panel" aria-label="输入重置提示" data-aria="Reset input">
+        <div class="row" id="manual-news" hidden>
+          <button type="button" id="peek-latest"></button>
+        </div>
+        <section id="latest" hidden aria-labelledby="latest-title">
+          <div class="row">
+            <h2 id="latest-title"></h2>
+            <div id="latest-action">
+              <button type="button" id="archive-open" hidden aria-haspopup="dialog">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v5h5M3.6 9a9 9 0 1 1 .7 8M12 7v5l3 2"/></svg>
+                <span data-en="History">历史记录</span>
+              </button>
+            </div>
+          </div>
+          <div id="latest-content" aria-live="polite">
+            <p id="latest-text" dir="auto"></p>
+            <div class="row" id="latest-meta">
+              <span id="latest-posted"></span>
+              <a id="latest-link" hidden target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" data-en="Original post ↗">查看原帖 ↗</a>
+            </div>
+            <div id="latest-result" hidden>
+              <div class="row">
+                <span id="local-label"></span>
+                <strong id="local-time"></strong>
+              </div>
+              <p id="local-note"></p>
+            </div>
+            <p id="latest-note" hidden></p>
+          </div>
+        </section>
+        <button type="button" id="resume" hidden></button>
+        <div id="modes" role="group" aria-label="输入方式" data-aria="Input method">
+          <button type="button" data-mode="paste" aria-pressed="true" data-en="Paste notice">粘贴提示</button>
+          <button type="button" data-mode="duration" aria-pressed="false" data-en="Countdown">倒计时</button>
+        </div>
+        <form id="input" autocomplete="off" novalidate>
+          <div id="paste">
+            <div class="row notice-label">
+              <label id="notice-label" for="notice" data-en="Notice or announcement">提示或公告原文</label>
+              <div id="refresh-slot"><button type="button" id="fetch" hidden aria-describedby="fetch-info">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4L3 10m0-6v6h6m-5 3a8 8 0 0 0 14 4l3-3m0 6v-6h-6"/></svg>
+                <span id="fetch-label"></span>
+              </button></div>
+            </div>
+            <div class="editor">
+              <textarea id="notice" rows="3" spellcheck="false" autocapitalize="off" aria-labelledby="notice-label" aria-describedby="hints" autocomplete="off"></textarea>
+              <button type="button" id="clear" hidden aria-label="清空输入" data-aria="Clear input">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+              </button>
+            </div>
+            <p id="hints" data-en="Try 2h 15m or 2026-12-19T20:00Z.">可输入 2 小时 15 分钟、2h 15m 或 2026-12-19T20:00Z。</p>
+            <div id="feed-message" role="status" hidden></div>
+            <section id="linked" hidden aria-labelledby="linked-title" aria-live="polite">
+              <div class="row">
+                <strong id="linked-title"></strong>
+                <a id="linked-original" rel="noopener noreferrer" referrerpolicy="no-referrer" target="_blank"
+                   data-en="View on X ↗">查看原帖 ↗</a>
+              </div>
+              <p id="linked-text" dir="auto"></p>
+              <div class="row linked-foot">
+                <time id="linked-posted"></time>
+                <button type="button" id="linked-expand" aria-expanded="false" aria-controls="linked-text" hidden></button>
+              </div>
+              <p id="linked-message" hidden></p>
+            </section>
+            <div id="review" hidden>
+              <div class="row evidence">
+                <strong id="recognized"></strong>
+                <a id="post-link" hidden target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" data-en="Original post ↗">查看原帖 ↗</a>
+                <button type="button" id="check-source" hidden aria-expanded="false" aria-controls="post-fields"></button>
+              </div>
+              <div class="values" id="post-fields">
+                <label><span id="date-label"></span><input id="published" type="date"></label>
+                <label><span data-en="Source time zone">原文时区</span><select id="origin"></select></label>
+              </div>
+              <div id="date-choices" hidden>
+                <span id="trial-label"></span>
+                <button type="button" id="try-post" hidden></button>
+                <button type="button" id="try-yesterday" hidden></button>
+                <button type="button" id="try-today" hidden></button>
+              </div>
+              <p id="assumption"></p>
+              <p id="converted" aria-live="polite"></p>
+            </div>
+            <div id="wall" hidden>
+              <div class="values">
+                <label><span data-en="Date">日期</span><input type="date" id="date"></label>
+                <label><span data-en="Time">钟点</span><input type="time" id="time"></label>
+                <label><span data-en="Source zone">原文时区</span><select id="source"></select></label>
+              </div>
+            </div>
+          </div>
+          <div id="duration" hidden>
+            <div class="values">
+              <label><span data-en="Days">天</span><input type="number" id="days" min="0" max="999" placeholder="0" inputmode="numeric"></label>
+              <label><span data-en="Hours">小时</span><input type="number" id="hours" min="0" max="23" placeholder="0" inputmode="numeric"></label>
+              <label><span data-en="Minutes">分钟</span><input type="number" id="minutes" min="0" max="59" placeholder="0" inputmode="numeric"></label>
+            </div>
+            <p data-en="Enter the time left on your usage panel.">填入用量面板显示的剩余时长。</p>
+          </div>
+          <div id="personal" class="row">
+            <label for="window" data-en="Personal window">个人额度窗口</label>
+            <select id="window">
+              <option value="short" data-en="5-hour window">5 小时窗口</option>
+              <option value="weekly" data-en="Weekly window">每周窗口</option>
+              <option value="review" data-en="Code review">代码审查</option>
+            </select>
+          </div>
+          <div id="feedback" role="status"></div>
+          <div id="quick" hidden></div>
+          <button id="apply" type="submit"></button>
+        </form>
+      </section>
+    </div>
+    <section id="bulletin" hidden aria-label="公告记录" data-aria="Saved announcement">
+      <div class="row"><h2 id="bulletin-title"></h2><div>
+        <button id="adjust" type="button" data-en="Edit">校正</button>
+        <button id="dismiss" class="remove" type="button" data-en="Remove">移除</button>
+      </div></div>
+      <div class="row summary"><strong id="bulletin-time"></strong><span class="remaining" id="bulletin-distance"></span></div>
+      <p id="bulletin-source"></p>
+    </section>
+    <section class="tracked" hidden>
+      <div class="row"><h2 data-en="My windows">我的窗口</h2><span id="count"></span></div>
+      <div id="list"></div>
+    </section>
+    <details id="community" hidden>
+      <summary><strong id="feed-title"></strong><span id="updated"></span></summary>
+      <button type="button" id="return-latest" hidden data-en="Show the announcement clock">在表盘查看公告时间</button>
+      <div id="current-news"></div>
+      <details id="history" hidden><summary id="history-title"></summary><div id="history-list"></div><p id="history-date"></p></details>
+      <p id="history-hint" hidden data-en="Choose History at the top to search up to 100 past records.">点上方「历史记录」可搜索最近 100 条公开记录。</p>
+      <p id="credits"></p>
+    </details>
+    <dialog id="archive-dialog" aria-labelledby="archive-title">
+      <div class="archive-body">
+        <div class="row">
+          <h2 id="archive-title" data-en="Tibo history">Tibo 历史记录</h2>
+          <button type="button" id="archive-close" data-aria="Close history" aria-label="关闭历史记录">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+          </button>
+        </div>
+        <p data-en="Select a record to view its local time. Your draft will stay in place.">选择一条记录查看当地时间，当前输入会保留。</p>
+        <input id="archive-search" type="search" autocomplete="off" autofocus spellcheck="false" aria-label="搜索历史记录" data-aria="Search history">
+        <div class="row archive-status">
+          <span id="archive-summary" role="status"></span>
+          <button type="button" id="archive-refresh" data-en="Refresh history">更新历史</button>
+        </div>
+        <div id="archive-list" aria-labelledby="archive-title"></div>
+        <p id="archive-notice"></p>
+      </div>
+    </dialog>
+    <footer>
+      <span id="fetch-info" hidden></span>
+      <span data-en="Reloading this page clears saved timers. Check your account for actual availability.">重新加载网页会清空本页记录，实际额度以个人页面为准。</span>
+    </footer>
+  </main>
+</body>
+</html>

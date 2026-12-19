@@ -1,0 +1,37 @@
+[data-whenreset][data-status] {
+  display: inline-block;
+  box-sizing: border-box;
+  max-width: 100%;
+  vertical-align: baseline;
+  margin: 0.15em 0.15em 0.15em 0.5em;
+  padding: 0.24em 0.58em;
+  border-radius: 6px;
+  font: 500 0.91em/1.5 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: normal;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: #09594e;
+  background: #e0f4ef;
+  unicode-bidi: isolate;
+}
+[data-whenreset][data-status] > [data-wr-distance] {
+  display: inline-block;
+  padding-inline-start: 0.64em;
+  margin-inline-start: 0.22em;
+  border-inline-start: 1px solid currentColor;
+  font-weight: 600;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+[data-whenreset][data-status="issue"],
+[data-whenreset][data-status="pending"] { color: #795114; background: #fcf0d9; }
+@media (prefers-color-scheme: dark) {
+  [data-whenreset][data-status] { color: #a5ead3; background: #193e38; }
+  [data-whenreset][data-status="issue"],
+  [data-whenreset][data-status="pending"] { color: #f5d294; background: #48351f; }
+}
+@media (forced-colors: active) {
+  [data-whenreset][data-status] { border: 1px solid CanvasText; }
+}

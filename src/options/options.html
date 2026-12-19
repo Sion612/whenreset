@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>WhenReset</title>
+  <link rel="icon" href="icon32.png">
+  <link rel="stylesheet" href="options.css">
+  <script defer src="options.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <img alt="" width="32" height="32" src="icon48.png">
+      <strong>WhenReset</strong>
+      <button id="language" type="button">中文</button>
+    </header>
+    <div class="face">
+      <div class="top"><span id="preview">Current time</span><span class="dot"></span></div>
+      <time id="clock">--:--</time>
+      <div id="place"></div>
+    </div>
+    <form id="settings">
+      <label class="auto">
+        <span id="device">Follow device time zone</span>
+        <input type="checkbox" id="auto" role="switch" checked>
+      </label>
+      <label for="zone" id="caption">IANA time zone</label>
+      <input id="zone" type="text" list="regions" autocomplete="off" placeholder="Europe/London"
+             aria-describedby="status" spellcheck="false" maxlength="96" disabled>
+      <datalist id="regions"></datalist>
+      <button id="save" disabled>Save preference</button>
+      <div id="status" role="status" aria-live="polite"></div>
+    </form>
+    <a id="tool" href="tool.html" target="_blank" rel="noopener">Open reset calculator ↗</a>
+    <footer id="privacy">Only your time zone is saved on this device.</footer>
+  </main>
+</body>
+</html>

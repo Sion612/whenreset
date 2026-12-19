@@ -1,0 +1,12 @@
+node_modules/
+dist/
+artifacts/
+WhenReset.html
+WhenReset-offline.html
+preview/
+test-results/
+playwright-report/
+.vite/
+*.log
+.env*
+.DS_Store
