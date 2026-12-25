@@ -2,6 +2,10 @@
 
 [简体中文](README.zh-CN.md) · [Privacy](PRIVACY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
+**[Open the calculator](https://sion612.github.io/whenreset/)** ·
+[Manual calculator without public lookups](https://sion612.github.io/whenreset/offline/) ·
+[Download the preview](https://github.com/Sion612/whenreset/releases/tag/v0.2.0-preview.5)
+
 **v0.2.0-preview.5** · Open `WhenReset.html` to
 see the latest public Tibo announcement. When a current schedule can be verified,
 the clock shows your local date, time, UTC offset and a countdown in seconds.
@@ -16,12 +20,17 @@ live Codex markup and may match nothing on the site.** The calculator works
 independently of the page adapter. The offline calculator `WhenReset-offline.html`
 and offline extension omit the lookup code and optional site permission.
 
-**Get the files.** Sign in to GitHub, open the latest successful `main` push in
-[Actions](https://github.com/Sion612/whenreset/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush+is%3Asuccess)
-and download `whenreset-…` under **Artifacts**. Extract it to find both HTML files,
-the [Chrome extension ZIPs](#load-the-extension) in `artifacts/` and `SHA256SUMS.txt`.
-Build downloads expire. You can also [build from source](#development) with Node.js 24
-by running `npm ci` and `npm run build` in the project directory.
+**Get the files without signing in.** Choose one file, then follow the
+[extension setup](#load-the-extension) if you downloaded a ZIP.
+
+| Edition | Single HTML file | Chrome extension |
+| --- | --- | --- |
+| Public announcements and manual entry | [Download HTML](https://github.com/Sion612/whenreset/releases/download/v0.2.0-preview.5/WhenReset.html) | [Download ZIP](https://github.com/Sion612/whenreset/releases/download/v0.2.0-preview.5/whenreset-0.2.0-preview.5.zip) |
+| Offline, manual entry only | [Download HTML](https://github.com/Sion612/whenreset/releases/download/v0.2.0-preview.5/WhenReset-offline.html) | [Download ZIP](https://github.com/Sion612/whenreset/releases/download/v0.2.0-preview.5/whenreset-0.2.0-preview.5-offline.zip) |
+
+[Verify the downloads](https://github.com/Sion612/whenreset/releases/download/v0.2.0-preview.5/SHA256SUMS.txt)
+or [build from source](#development). The hosted manual edition still needs a
+page request to GitHub Pages. Save its HTML file for use without a connection.
 
 ![A synthetic public announcement displayed in Beijing time](docs/announcement-en.png)
 

@@ -2,6 +2,11 @@
 
 ## English
 
+**Hosted versions.** GitHub Pages receives normal web request metadata when
+you open either hosted calculator. The main page makes the public status
+request described below. The `/offline/` page skips public lookups. Download
+the offline HTML and open it locally to avoid a hosting request on each visit.
+
 **Local conversion.** The extension's required permission is `storage`.
 A static top-frame script runs only on `https://chatgpt.com/*`. It observes
 changes and looks for eligible usage cards and quota alerts. Within a candidate
@@ -85,6 +90,8 @@ Their page policies prohibit outbound connections. The synthetic demo also
 runs offline. Use [reconstructed examples](CONTRIBUTING.md) for bug reports.
 
 ## 中文
+
+**网页版。** 打开任一在线页面时，GitHub Pages 会收到常规网页请求信息。主页面会按下文所述查询公开公告，`/offline/` 页面跳过公告查询。下载离线 HTML 后在本地打开，即可免去每次访问托管站点的请求。
 
 **本地换算。** 扩展必需权限只有 `storage`。静态脚本仅注入 `https://chatgpt.com/*`
 顶层页面。它观察结构变化，在候选用量卡和告警中读取短提示、标题、时间属性、

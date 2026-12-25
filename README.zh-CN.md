@@ -2,6 +2,10 @@
 
 [English](README.md) · [隐私说明](PRIVACY.md) · [贡献指南](CONTRIBUTING.md) · [更新记录](CHANGELOG.md)
 
+**[直接打开换算器](https://sion612.github.io/whenreset/)** ·
+[只手动换算，不查询公告](https://sion612.github.io/whenreset/offline/) ·
+[下载预览版](https://github.com/Sion612/whenreset/releases/tag/v0.2.0-preview.5)
+
 **v0.2.0-preview.5** · 直接打开 `WhenReset.html`，
 页面会自动读取 Tibo 的公开重置公告。若有可核对的有效排期，表盘直接显示你所在地区的
 日期、时间、UTC 偏移和逐秒倒计时。无需先粘贴、点击获取或保存。
@@ -12,10 +16,14 @@
 本地合成页面上验证注入。**真实 Codex 网页可能不显示标签。** 手动换算和公告查询
 可以独立使用。如需完全离线，请打开 `WhenReset-offline.html`。
 
-**获取文件**　登录 GitHub 后，在 [Actions](https://github.com/Sion612/whenreset/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush+is%3Asuccess)
-里打开最近一次通过测试的 `main` 推送，在 **Artifacts** 下下载 `whenreset-…`。解压后可直接打开
-两个 HTML 文件，在 `artifacts/` 中找到 [Chrome 扩展压缩包](#加载扩展)，用 `SHA256SUMS.txt` 核对文件。
-下载有保存期限。也可以用 Node.js 24 [从源码构建](#开发与验证)，在项目目录依次运行 `npm ci` 和 `npm run build`。
+**无需登录即可下载。** 单文件版双击即可打开，扩展压缩包请按[安装说明](#加载扩展)解压加载。
+
+| 版本 | 单文件换算器 | Chrome 扩展 |
+| --- | --- | --- |
+| 查询公开公告，也能手动换算 | [下载 HTML](https://github.com/Sion612/whenreset/releases/download/v0.2.0-preview.5/WhenReset.html) | [下载 ZIP](https://github.com/Sion612/whenreset/releases/download/v0.2.0-preview.5/whenreset-0.2.0-preview.5.zip) |
+| 离线版，仅手动换算 | [下载 HTML](https://github.com/Sion612/whenreset/releases/download/v0.2.0-preview.5/WhenReset-offline.html) | [下载 ZIP](https://github.com/Sion612/whenreset/releases/download/v0.2.0-preview.5/whenreset-0.2.0-preview.5-offline.zip) |
+
+可[核对 SHA-256](https://github.com/Sion612/whenreset/releases/download/v0.2.0-preview.5/SHA256SUMS.txt)或[从源码构建](#开发与验证)。网页版仍需访问 GitHub Pages 加载页面。要在断网时使用，请先下载离线 HTML。
 
 ![用合成公告演示发布日、太平洋时间和伦敦截止时间](docs/announcement.png)
 
