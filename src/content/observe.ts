@@ -63,6 +63,7 @@ export function observe(preference?: unknown): Controller {
         countdown: parsed.kind === 'duration' ? observeDuration(previous?.countdown, parsed, now) : undefined,
         label: cloned ? sibling : previous?.label ?? createLabel(),
         chinese: /[\u4e00-\u9fff]/.test(notice.text),
+        repaintAt: Infinity,
       };
       items.set(anchor, item);
       previousLabels.delete(item.label);
@@ -76,19 +77,12 @@ export function observe(preference?: unknown): Controller {
   function schedule() {
     window.clearTimeout(timeout);
     if (document.hidden) return;
-    const now = Date.now();
     let next = Infinity;
     for (const { items } of cards.values()) {
-      for (const item of items.values()) {
-        const status = item.label.dataset.status;
-        if (status !== 'estimate' && status !== 'exact') continue;
-        // Use one shared minute boundary. Frequent mutations cannot delay it.
-        next = Math.min(next, now + 60_000 - now % 60_000);
-        if (item.countdown) next = Math.min(next, item.countdown.target);
-      }
+      for (const item of items.values()) next = Math.min(next, item.repaintAt);
     }
     if (Number.isFinite(next)) {
-      timeout = window.setTimeout(repaint, Math.max(0, Math.min(2_147_483_647, next - now)));
+      timeout = window.setTimeout(repaint, Math.max(0, Math.min(60_000, next - Date.now())));
     }
   }
 
