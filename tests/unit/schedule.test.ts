@@ -27,6 +27,7 @@ describe('automatic public clock', () => {
   });
   it('preserves the difference between by, at and a reference from the feed alone', () => {
     expect(schedule('Reset tomorrow at 4pm PST.')).toHaveProperty('kind','announced');
+    expect(schedule('Reset tomorrow at 4pm UTC − 08:00.')).toHaveProperty('kind','announced');
     expect(schedule('A reset is scheduled.')).toHaveProperty('kind','reference');
     expect(schedule('Resets at 2026-12-20T00:00Z')).toHaveProperty('kind','reference');
     expect(schedule('New window expected 2026-12-20T08:00:00+08:00')).toHaveProperty('kind','reference');
@@ -36,6 +37,7 @@ describe('automatic public clock', () => {
   it.each([
     ['tomorrow by 5pm PST', 'conflict'],
     ['tomorrow by 4pm CST', 'needZone'],
+    ['tomorrow by 4pm UTC-08:0', 'needZone'],
     ['tomorrow by 4pm or 5pm PST', 'severalTimes'],
     ['tomorrow 4pm-6pm PST', 'severalTimes'],
     ['tomorrow 4-6pm PST', 'severalTimes'],
