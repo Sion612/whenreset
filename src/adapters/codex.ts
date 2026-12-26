@@ -169,7 +169,10 @@ export function readRows(root: Element): Row[] {
       const anchor = element === scope
         ? [...element.childNodes].reverse().find(n => !(n instanceof Element && n.matches(own)))
         : element;
-      if (anchor) rows.push({ anchor, notice, key: JSON.stringify([titleKey(scope), cycle]) });
+      // A reused row can change quotas via a wrapped title. Keep this
+      // fallback local to the row so a reordered panel keeps its identity.
+      const windowKey = titleKey(scope) || quotaHeading(scope);
+      if (anchor) rows.push({ anchor, notice, key: JSON.stringify([windowKey, cycle]) });
       return;
     }
     for (const child of element.children) visit(child, scope, source, cycle);

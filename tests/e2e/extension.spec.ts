@@ -237,6 +237,20 @@ test('release recognizes semantic usage cards only while on the usage route', as
   await expect(page.locator(marker)).toHaveCount(1);
 });
 
+test('a card reused for a different wrapped quota title starts its own timer', async () => {
+  const page = await open(secondLayout);
+  const remaining = page.locator('#week [data-wr-distance]');
+  await page.locator('#week p').evaluate(row => { row.textContent = 'Resets in 10m'; });
+  await expect(remaining).toHaveText('≈ 10m left');
+  await page.locator('#week').evaluate(card => {
+    card.querySelector('strong')!.textContent = '代码审查';
+    card.querySelector('p')!.textContent = 'Resets in 3h';
+  });
+  await expect(remaining).toHaveText('≈ 3h left');
+  await expect(page.locator('#week ' + marker)).toHaveCount(1);
+  await expect(page.locator('article ' + marker)).toHaveCount(0);
+});
+
 test('waits for page confirmation after expiry and survives a redraw', async () => {
   const page = await open(usage);
   await page.locator('#first').evaluate(row => { row.textContent = 'Resets in 1s'; });
