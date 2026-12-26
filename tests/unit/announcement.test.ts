@@ -66,6 +66,25 @@ it.each([
   expect(result.instant.toString()).toBe(iso);
 });
 
+it.each([
+  'Tomorrow 4pm-6pm PST',
+  'Tomorrow from 16:00-17:00 PT',
+  'Tomorrow 3–4pm PST',
+  'Tomorrow 3 to 4 p.m. PT',
+  'Tomorrow at 3 or 4pm PT',
+  '明天下午3到4点，北京时间',
+  '明天北京时间下午4点半-6点',
+  '明天北京时间下午3或4点',
+])('does not choose one of several possible times in %s', text => {
+  expect(parseAnnouncement(text)).toEqual({error:'severalTimes'});
+});
+
+it('keeps a single clock with a negative offset distinct from a range', () => {
+  expect(read('Posted 2026-12-18T14:00-08:00. Tomorrow at 16:00 UTC-08:00'))
+    .toMatchObject({day:'tomorrow', time:'16:00', zone:'-08:00'});
+  expect(parseAnnouncement('2026-12-18 14:00-08:00')).toBeNull();
+});
+
 it('rejects an invalid explicit publication timestamp instead of using the device date', () => {
   expect(parseAnnouncement('Posted 2026-02-30T00:00Z. Tomorrow by 4pm PST.')).toMatchObject({error:'badPublication'});
   expect(parseAnnouncement('Posted 2026-02-25T00:00. Tomorrow by 4pm PST.')).toHaveProperty('error');

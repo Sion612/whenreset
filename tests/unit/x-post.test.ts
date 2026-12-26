@@ -99,6 +99,7 @@ it('leaves unknown calendar expressions and ambiguous clocks unresolved',()=>{
   expect(linkedTime(readEmbed(embed('At 11am or 2pm PT'),link)!)).toHaveProperty('error');
   expect(linkedTime(readEmbed(embed('Today at about 4pm PT.'),link)!)).toEqual({error:'uncertainBound'});
   expect(linkedTime(readEmbed(embed('From 2am to 4am PT.'),link)!)).toHaveProperty('error');
+  expect(linkedTime(readEmbed(embed('Live tomorrow 3–4pm PT.'),link)!)).toEqual({error:'severalTimes'});
   expect(linkedTime(readEmbed(embed('At 11am CST'),link)!)).toMatchObject({zone:''});
   expect(linkedTime(readEmbed(embed('Posted 2026-12-19T05:41:43Z'),link)!)).toBeNull();
   expect(linkedTime(readEmbed(embed('Expected around 2026-12-25T10:30:00Z'),link)!)).toHaveProperty('error');

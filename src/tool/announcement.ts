@@ -98,6 +98,10 @@ export function parseAnnouncement(raw: string, contextKind: 'draft' | 'post' = '
     /(?:\bat\s+\d|\d{1,2}(?::\d\d)?\s*[ap]m\b|\d\d?:\d\d\b|(?:上午|下午|早上|晚上|中午)\s*\d{1,2}\s*[点时])/i.test(text);
   if (contextKind === 'draft' && !published && !compactClock && !deadline && !context.test(text) && !event && !prose &&
     !days.some(match => /tomorrow|today|yesterday|今|明|昨/i.test(match[0]))) return null;
+  // The clock scanner skips negative offsets and requires a clock marker.
+  // In "4pm-6pm" or "3–4pm" that can hide either endpoint, or both.
+  const pairedClocks = /(?<![\w:+.-])\d{1,2}(?::\d\d)?(?:\s*[ap]m|\s*[点时](?:半|\d{1,2}分?)?)?\s*(?:[-–—~至到]|或者?|\b(?:to|or)\b)\s*(?:上午|下午|早上|晚上|中午)?\s*\d{1,2}(?::\d\d|\s*[ap]m\b|\s*[点时])/i;
+  if (pairedClocks.test(text)) return { error: 'severalTimes' };
   const clocks = [...text.matchAll(/(?<![\d:+.-])(?:\d{1,2}(?::\d\d)?\s*[ap]m\b|(?:上午|下午|早上|晚上|中午)?\s*\d{1,2}\s*(?:点|时)(?:\s*(?:半|\d{1,2})分?)?|\d{1,2}:\d\d(?![\d:]))/gi)];
   if (!clocks.length) return null;
   // "About our launch" is a topic. Only "about" qualifying a time is
