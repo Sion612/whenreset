@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "WhenReset",
-  "version": "0.2.0.5",
-  "version_name": "0.2.0-preview.5",
+  "version": "0.2.0.6",
+  "version_name": "0.2.0-preview.6",
   "description": "Local reset times and countdowns for Codex usage notices. Optional public announcements in the calculator.",
   "minimum_chrome_version": "116",
   "permissions": ["storage"],

@@ -1,6 +1,6 @@
 {
   "name": "whenreset",
-  "version": "0.2.0-preview.5",
+  "version": "0.2.0-preview.6",
   "private": true,
   "description": "Local Codex reset times with an automatic community announcement clock and an offline edition.",
   "license": "MIT",
