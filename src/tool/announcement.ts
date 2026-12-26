@@ -75,7 +75,9 @@ function calendarDates(input: string): string {
 export function parseAnnouncement(raw: string, contextKind: 'draft' | 'post' = 'draft'): ParseNote {
   if (raw.length > 2000) return { error: 'tooLong' };
   let text = raw.normalize('NFKC').replace(/\s+/g, ' ').replace(/−/g, '-')
-    .replace(/(?<![a-z])([ap])\.m\./gi, '$1m').trim();
+    .replace(/(?<![a-z])([ap])\.m\./gi, '$1m').trim()
+    // Keep offset minutes attached to the sign before scanning for clocks.
+    .replace(/\b(UTC|GMT)\s*([+-])\s*(?=[+-]?\d|$)(?!\d{1,2}(?::\d\d)?\s*(?:[ap]m|days?|hours?)\b)/gi, '$1$2');
   // A labelled ISO publication timestamp can be pasted with the body. It
   // identifies an instant, not the calendar date of the announced event.
   const stamp = /(?:\b(?:published|posted|announced)(?:\s+at)?|发布于|发布时间)\s*:?\s*(\d{4}-\d\d-\d\d[T ]\d\d:\d\d(?::\d\d(?:\.\d{1,9})?)?\s*(?:Z|(?:UTC)?[+-]\d\d:\d\d|UTC))(?![\w:+-])/i.exec(text);
@@ -98,6 +100,10 @@ export function parseAnnouncement(raw: string, contextKind: 'draft' | 'post' = '
     /(?:\bat\s+\d|\d{1,2}(?::\d\d)?\s*[ap]m\b|\d\d?:\d\d\b|(?:上午|下午|早上|晚上|中午)\s*\d{1,2}\s*[点时])/i.test(text);
   if (contextKind === 'draft' && !published && !compactClock && !deadline && !context.test(text) && !event && !prose &&
     !days.some(match => /tomorrow|today|yesterday|今|明|昨/i.test(match[0]))) return null;
+  // The clock scanner skips negative offsets and requires a clock marker.
+  // In "4pm-6pm" or "3–4pm" that can hide either endpoint, or both.
+  const pairedClocks = /(?<![\w:+.-])\d{1,2}(?::\d\d)?(?:\s*[ap]m|\s*[点时](?:半|\d{1,2}分?)?)?\s*(?:[-–—~至到]|或者?|\b(?:to|or)\b)\s*(?:上午|下午|早上|晚上|中午)?\s*\d{1,2}(?::\d\d|\s*[ap]m\b|\s*[点时])/i;
+  if (pairedClocks.test(text)) return { error: 'severalTimes' };
   const clocks = [...text.matchAll(/(?<![\d:+.-])(?:\d{1,2}(?::\d\d)?\s*[ap]m\b|(?:上午|下午|早上|晚上|中午)?\s*\d{1,2}\s*(?:点|时)(?:\s*(?:半|\d{1,2})分?)?|\d{1,2}:\d\d(?![\d:]))/gi)];
   if (!clocks.length) return null;
   // "About our launch" is a topic. Only "about" qualifying a time is
@@ -111,7 +117,9 @@ export function parseAnnouncement(raw: string, contextKind: 'draft' | 'post' = '
   const token = days[0]?.[0] ?? '';
   const day = /tomorrow|明/i.test(token) ? 'tomorrow' : /today|今/i.test(token) ? 'today' :
     /yesterday|昨/i.test(token) ? 'yesterday' : 'calendar';
-  const matches = [...text.matchAll(/\b(?:(?:UTC|GMT)\s*[+-]\d{1,2}(?::?\d\d)?|(?:Pacific|Eastern)(?: Standard| Daylight)? Time|PST|PDT|PT|CST|CDT|CT|EST|EDT|ET|MST|MDT|IST|BST|JST|KST|UTC|GMT|(?:America|Asia|Europe|Australia|Africa|Pacific|Atlantic|Indian|Antarctica|Arctic|Etc)\/[A-Za-z0-9_+-]+(?:\/[A-Za-z0-9_+-]+)?)\b|北京时间|中国标准时间|太平洋(?:标准时间|夏令时|时间)|(?:纽约|伦敦|日本|洛杉矶)时间/gi)];
+  // Pass the entire offset token to suggestedZone. A malformed UTC+08:0
+  // must leave the zone unselected instead of matching UTC+08 or UTC.
+  const matches = [...text.matchAll(/\b(?:UTC|GMT)\b(?:[+-][\w:+-]*(?:[.,]\d+|\s+:\d*)?)?|\b(?:(?:Pacific|Eastern)(?: Standard| Daylight)? Time|PST|PDT|PT|CST|CDT|CT|EST|EDT|ET|MST|MDT|IST|BST|JST|KST|(?:America|Asia|Europe|Australia|Africa|Pacific|Atlantic|Indian|Antarctica|Arctic|Etc)\/[A-Za-z0-9_+-]+(?:\/[A-Za-z0-9_+-]+)?)\b|北京时间|中国标准时间|太平洋(?:标准时间|夏令时|时间)|(?:纽约|伦敦|日本|洛杉矶)时间/gi)];
   if (matches.length > 1) return { error: 'severalZones' };
   const zoneHint = matches[0]?.[0] ?? '';
   return {

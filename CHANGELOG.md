@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0-preview.6
+
+- Ask for clarification when a notice gives a time range or alternative
+  times, including 3–4pm and 下午3到4点. Do not start a countdown for one end.
+- Read spaced UTC and GMT offsets such as UTC + 8. Ask the user to check
+  incomplete offsets instead of converting them as UTC.
+- When a public schedule expires, show the current time until the user
+  selects a saved personal timer or a new schedule arrives.
+- Refresh extension labels at the exact reset time, even between minute ticks.
+
 ## 0.2.0-preview.5
 
 - Match complete public post text locally in both editions. Use a small

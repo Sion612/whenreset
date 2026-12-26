@@ -66,6 +66,53 @@ it.each([
   expect(result.instant.toString()).toBe(iso);
 });
 
+it.each([
+  'Tomorrow 4pm-6pm PST',
+  'Tomorrow from 16:00-17:00 PT',
+  'Tomorrow 3–4pm PST',
+  'Tomorrow 3 to 4 p.m. PT',
+  'Tomorrow at 3 or 4pm PT',
+  '明天下午3到4点，北京时间',
+  '明天北京时间下午4点半-6点',
+  '明天北京时间下午3或4点',
+])('does not choose one of several possible times in %s', text => {
+  expect(parseAnnouncement(text)).toEqual({error:'severalTimes'});
+});
+
+it('keeps a single clock with a negative offset distinct from a range', () => {
+  expect(read('Posted 2026-12-18T14:00-08:00. Tomorrow at 16:00 UTC-08:00'))
+    .toMatchObject({day:'tomorrow', time:'16:00', zone:'-08:00'});
+  expect(parseAnnouncement('2026-12-18 14:00-08:00')).toBeNull();
+});
+
+it.each([
+  ['Tomorrow 4pm UTC + 8.', '+08:00'],
+  ['Tomorrow 4pm (GMT − 03:30).', '-03:30'],
+  ['Tomorrow 4pm utc + 0545, thanks!', '+05:45'],
+  ['明天下午4点，UTC＋８。', '+08:00'],
+  ['Tomorrow 4pm UTC - see you there!', 'UTC'],
+  ['Tomorrow 4pm UTC - 3 days left.', 'UTC'],
+  ['Tomorrow UTC - 4pm.', 'UTC'],
+  ['Tomorrow 4pm Etc/GMT+8.', 'Etc/GMT+8'],
+  ['Tomorrow 4pm GMT.', 'UTC'],
+  ['4pm UTC + 08:00', '+08:00'],
+])('reads a complete source zone without counting its minutes as a clock in %s', (text, zone) => {
+  expect(read(text)).toMatchObject({time:'16:00', zone});
+});
+
+it.each(['UTC+08:0', 'GMT−7:', 'UTC + 25', 'UTC+08:90', 'UTC+08:001', 'GMT+5.5', 'UTC+', 'UTC+08000', 'UTC+8 :30'])(
+  'asks for the source zone instead of reading a prefix of %s', token => {
+    const note = read('Tomorrow 4pm ' + token);
+    expect(note.zone).toBe('');
+    expect(resolveAnnouncement(note, '2026-12-18', note.zone)).toEqual({error:'needZone'});
+  },
+);
+
+it('distinguishes additional clocks and zones from numeric offsets', () => {
+  expect(parseAnnouncement('Tomorrow 4pm UTC - 6pm')).toEqual({error:'severalTimes'});
+  expect(parseAnnouncement('Tomorrow 4pm UTC + 8 or PT')).toEqual({error:'severalZones'});
+});
+
 it('rejects an invalid explicit publication timestamp instead of using the device date', () => {
   expect(parseAnnouncement('Posted 2026-02-30T00:00Z. Tomorrow by 4pm PST.')).toMatchObject({error:'badPublication'});
   expect(parseAnnouncement('Posted 2026-02-25T00:00. Tomorrow by 4pm PST.')).toHaveProperty('error');

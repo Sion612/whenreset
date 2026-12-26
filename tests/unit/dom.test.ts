@@ -256,3 +256,18 @@ it('handles a dated source with a bare resets prefix and updates elapsed time', 
   expect(labels()).toEqual(['2026-07-01 21:20 · UTC (UTC+0)']);
   expect(distances()).toEqual(['≈ 2h ago']);
 });
+
+it('stops showing time left at exact instants between minute ticks', () => {
+  start(card(line('Resets at 2026-07-01T23:20:05Z')) +
+    card(line('额度将于 2026-07-02 07:20:10 Asia/Shanghai 重置')));
+  const original = labels();
+  expect(distances()).toEqual(['< 1 min left', '还剩不到 1 分钟']);
+  vi.advanceTimersByTime(5_000);
+  expect(distances()).toEqual(['Reset time reached', '还剩不到 1 分钟']);
+  vi.advanceTimersByTime(5_000);
+  expect(distances()).toEqual(['< 1 min ago', '已到重置时刻']);
+  vi.advanceTimersByTime(50_000);
+  expect(distances()).toEqual(['< 1 min ago', '已过去不到 1 分钟']);
+  expect(labels()).toEqual(original);
+  expect(vi.getTimerCount()).toBe(1);
+});

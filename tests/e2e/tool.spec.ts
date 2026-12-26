@@ -190,6 +190,11 @@ test('ambiguous notices require correction, and a posted timestamp follows the s
   await expect(date).toHaveValue('');
   await expect(apply).toBeDisabled();
   await expect(result).toContainText('请选择原文使用的时区');
+  await input.fill('Posted 2026-12-19T05:41:43Z\nTomorrow 4pm UTC+08:0');
+  await expect(page.locator('#origin')).toHaveValue('');
+  await expect(result).toContainText('请选择原文使用的时区');
+  await expect(apply).toBeDisabled();
+  await input.fill('Reset landing tomorrow by 4pm CST.');
   await page.selectOption('#origin','Asia/Shanghai');
   await expect(date).toHaveValue('');
   await input.fill('Posted 2026-12-19T05:41:43Z\nReset landing tomorrow by 4pm CST.');
@@ -203,9 +208,11 @@ test('ambiguous notices require correction, and a posted timestamp follows the s
   await expect(date).toHaveValue('');
   await expect(apply).toBeDisabled();
   await expect(result).toContainText('目标日期');
-  await input.fill('Tomorrow by 4pm or 5pm PST.');
-  await expect(page.locator('#feedback')).toContainText('多个日期或钟点');
-  await expect(apply).toBeDisabled();
+  for (const text of ['Tomorrow by 4pm or 5pm PST.', 'Posted 2026-12-19T05:41:43Z\nTomorrow 4pm-6pm PST.']) {
+    await input.fill(text);
+    await expect(page.locator('#feedback')).toContainText('多个日期或钟点');
+    await expect(apply).toBeDisabled();
+  }
   await input.fill('Reset scheduled tomorrow at 1:30am PT.');
   await date.fill('2026-10-31');
   await expect(result).toContainText('夏令时');

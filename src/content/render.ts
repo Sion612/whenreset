@@ -19,6 +19,7 @@ export interface Display {
   countdown: Countdown | undefined;
   label: HTMLSpanElement;
   chinese: boolean;
+  repaintAt: number;
 }
 
 export function createLabel(): HTMLSpanElement {
@@ -71,4 +72,7 @@ export function paint(row: Display, target: string, now: number): void {
     if (delta.textContent !== relative) delta.textContent = relative;
   }
   if (status !== label.dataset.status) label.dataset.status = status;
+  // Exact resets can fall between minute ticks just like estimated ones.
+  row.repaintAt = at === undefined ? Infinity :
+    Math.min(now + 60_000 - now % 60_000, at > now ? at : Infinity);
 }
