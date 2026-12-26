@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0-preview.7
+
+- Stop the announcement timer at the earlier of two published expiry times.
+  If an explicit expiry is malformed, keep the original message visible and
+  wait for a valid refresh.
+- Reset a relative estimate when a reused card changes its nested quota
+  heading. Preserve the timer when the same window is redrawn.
+- Add a bilingual download and compatibility checklist for the two editions.
+
 ## 0.2.0-preview.6
 
 - Ask for clarification when a notice gives a time range or alternative

@@ -80,6 +80,37 @@ describe('public record identity, source calendar and cutoff', () => {
     expect(matchPublished(original,duplicate)).toBe(duplicate.scheduled);
   });
 
+  it.each([
+    ['2026-12-19T13:38:02Z','2026-12-19T13:59:00Z'],
+    ['2026-12-19T13:59:00Z','2026-12-19T13:38:02Z'],
+    ['2026-12-19T13:38:02Z',null],
+    [null,'2026-12-19T13:38:02Z'],
+  ])('stops at the earliest explicit cutoff (%s, %s)', (outer, inner) => {
+    const feed = readFeed({...feedFixture().status, fresh_until:outer, time_assessment:{fresh_until:inner}})!;
+    expect(isFresh(feed,now+1999)).toBe(true);
+    expect(isFresh(feed,now+2000)).toBe(false);
+    expect(feed.validUntil).toBe(now+2000);
+  });
+
+  it.each([
+    ['2026-12-19T13:38:01',undefined],
+    [undefined,'2026-12-19T13:38:01'],
+    ['2026-12-19T13:37Z','invalid'],
+    [false,'2026-12-19T13:59Z'],
+    ['2026-12-19T13:59Z','2026-02-30T13:59Z'],
+  ])('keeps the post but never counts on an invalid cutoff (%s, %s)', (outer,inner) => {
+    const feed = readFeed({...feedFixture().status, fresh_until:outer, time_assessment:{fresh_until:inner}})!;
+    expect(feed.scheduled?.id).toBe('12345');
+    expect(isFresh(feed,now)).toBe(false);
+  });
+
+  it('preserves local snapshots when both explicit cutoffs are absent', () => {
+    const feed = readFeed({...feedFixture().status, fresh_until:null, time_assessment:{fresh_until:null}})!;
+    expect(isFresh(feed,now)).toBe(true);
+    expect(feed.expires).toBe(now+300_000);
+    expect(feed.validUntil).toBe(Infinity);
+  });
+
   it('respects TIBO staleness, retrieval time and the shorter freshness limit', () => {
     const {status}=feedFixture();
     const data = { ...status, fetched_at:'2026-12-19T13:37:43+00:00',

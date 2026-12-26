@@ -56,6 +56,29 @@ it('detects a late meter and a window with only a labeled time as evidence', asy
   expect(labels()[1]).toContain('2026-12-20 02:25');
 });
 
+it.each([
+  { kind: 'inferred', attribute: '' },
+  { kind: 'explicit', attribute: 'data-testid="codex-usage-card"' },
+])('keeps wrapped quota titles distinct on a reused $kind card', async ({ attribute }) => {
+  const card = `<section ${attribute}><div><strong>5-hour limit</strong></div>` +
+    '<progress></progress><p>Resets in 10m</p></section>';
+  start(card + '<article>' + card + '</article>');
+  expect(labels()).toHaveLength(1);
+  expect(labels()[0]).toContain('20:10');
+  vi.advanceTimersByTime(60_000);
+  const section = document.querySelector('section')!;
+  section.querySelector('strong')!.textContent = 'Weekly limit';
+  section.querySelector('p')!.textContent = 'Resets in 3h';
+  await flush();
+  expect(labels()).toHaveLength(1);
+  expect(labels()[0]).toContain('23:01');
+  vi.advanceTimersByTime(60_000);
+  section.replaceWith(section.cloneNode(true));
+  await flush();
+  expect(labels()).toHaveLength(1);
+  expect(labels()[0]).toContain('23:01');
+});
+
 it('never activates on a different route and removes inferred roots on navigation', async () => {
   history.replaceState(null, '', '/c/not-a-session');
   start(five);

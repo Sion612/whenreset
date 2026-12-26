@@ -4,9 +4,9 @@
 
 **[直接打开换算器](https://sion612.github.io/whenreset/)** ·
 [只手动换算，不查询公告](https://sion612.github.io/whenreset/offline/) ·
-[下载预览版](https://github.com/Sion612/whenreset/releases/tag/v0.2.0-preview.6)
+[下载预览版](https://github.com/Sion612/whenreset/releases/tag/v0.2.0-preview.7)
 
-**v0.2.0-preview.6** · 直接打开 `WhenReset.html`，
+**v0.2.0-preview.7** · 直接打开 `WhenReset.html`，
 页面会自动读取 Tibo 的公开重置公告。若有可核对的有效排期，表盘直接显示你所在地区的
 日期、时间、UTC 偏移和逐秒倒计时。无需先粘贴、点击获取或保存。
 也可加载 Chrome MV3 扩展，在识别到的 Codex 个人额度提示旁追加结果并保留原文。
@@ -20,10 +20,12 @@
 
 | 版本 | 单文件换算器 | Chrome 扩展 |
 | --- | --- | --- |
-| 查询公开公告，也能手动换算 | [下载 HTML](https://github.com/Sion612/whenreset/releases/download/v0.2.0-preview.6/WhenReset.html) | [下载 ZIP](https://github.com/Sion612/whenreset/releases/download/v0.2.0-preview.6/whenreset-0.2.0-preview.6.zip) |
-| 离线版，仅手动换算 | [下载 HTML](https://github.com/Sion612/whenreset/releases/download/v0.2.0-preview.6/WhenReset-offline.html) | [下载 ZIP](https://github.com/Sion612/whenreset/releases/download/v0.2.0-preview.6/whenreset-0.2.0-preview.6-offline.zip) |
+| 查询公开公告，也能手动换算 | [下载 HTML](https://github.com/Sion612/whenreset/releases/download/v0.2.0-preview.7/WhenReset.html) | [下载 ZIP](https://github.com/Sion612/whenreset/releases/download/v0.2.0-preview.7/whenreset-0.2.0-preview.7.zip) |
+| 离线版，仅手动换算 | [下载 HTML](https://github.com/Sion612/whenreset/releases/download/v0.2.0-preview.7/WhenReset-offline.html) | [下载 ZIP](https://github.com/Sion612/whenreset/releases/download/v0.2.0-preview.7/whenreset-0.2.0-preview.7-offline.zip) |
 
-可[核对 SHA-256](https://github.com/Sion612/whenreset/releases/download/v0.2.0-preview.6/SHA256SUMS.txt)或[从源码构建](#开发与验证)。网页版仍需访问 GitHub Pages 加载页面。要在断网时使用，请先下载离线 HTML。
+可[核对 SHA-256](https://github.com/Sion612/whenreset/releases/download/v0.2.0-preview.7/SHA256SUMS.txt)或[从源码构建](#开发与验证)。网页版仍需访问 GitHub Pages 加载页面。要在断网时使用，请先下载离线 HTML。
+
+[用 PowerShell 核对单个下载文件，并检查扩展时间标签](docs/check-download.md#核对下载和时间标签)
 
 ![用合成公告演示发布日、太平洋时间和伦敦截止时间](docs/announcement.png)
 
@@ -35,7 +37,7 @@
 **Tibo 最新公告**会列出原文、原时区的发布时间、原帖链接和当地时间。表盘中间显示
 换算后的时刻，下方金色数字是倒计时，格式为「时:分:秒」，超过一天会另列天数。
 没有待执行公告时会说明原因，最近一次历史记录和预测都不会启动倒计时。
-当前版本会在左上角显示 `0.2.0-preview.6`。旧标签页不会自动加载磁盘上的新版。
+当前版本会在左上角显示 `0.2.0-preview.7`。旧标签页不会自动加载磁盘上的新版。
 有计时时请在新标签页打开新版，刷新旧页面会清空该页手动记录。
 
 输入区留给你自己的提示。即使公告比你的输入晚到，页面也会保留你的文字和个人计时。
@@ -150,13 +152,14 @@ PT 对应 `America/Los_Angeles`，按目标日期执行夏令时规则。还可�
   额外重置机会单独标记。展开公告栏可查看原帖链接、来源和数据时间。
 - 查询结果只在当前标签页内存中。初次读取时已过期、已撤回或失败的数据不会启动倒计时。
   对已核对的排期，超过数据时间 5 分钟后，首屏标明上次核对时间并继续在本地倒数。
+  若来源和时间评估分别给出有效期，以较早的为准。有效期格式有误时仍显示原帖，暂停倒计时，等待刷新核对。
   如需核对期间是否有变动，可点「刷新公告」。来源明确的有效期结束、刷新失败或预告撤回时会停表。
   截止时仅提示待确认。手动保存的联网公告过期后会提示刷新。每次请求 8 秒超时，
   遇到限流按 `Retry-After` 等待，不自动重试。数据可能延迟或有误，不代表 OpenAI 的承诺，不能确认任何个人账户的额度。
   参见 [TIBO 接口说明](https://tibo.cc/guide/api)。公开再分发前应重新核对来源条款。
 
 如需完全无网络功能，请打开 `WhenReset-offline.html` 或加载解压后的
-`artifacts/whenreset-0.2.0-preview.6-offline.zip`。两者都移除了公告请求代码。
+`artifacts/whenreset-0.2.0-preview.7-offline.zip`。两者都移除了公告请求代码。
 
 ## 合成页面演示
 
@@ -176,7 +179,7 @@ PT 对应 `America/Los_Angeles`，按目标日期执行夏令时规则。还可�
 ## 加载扩展
 
 1. 使用 Chrome 116 或更高版本。已有 `dist/` 时可直接加载。若拿到的是
-   `artifacts/whenreset-0.2.0-preview.6.zip`，先解压，确认目录根部有
+   `artifacts/whenreset-0.2.0-preview.7.zip`，先解压，确认目录根部有
    `manifest.json`。同名 `.sha256` 文件可以用于核对下载内容。
 2. 打开 `chrome://extensions/`，开启「开发者模式」，选择「加载已解压的扩展程序」，
    指向 `dist/` 或刚解压的文件夹。无需启动服务。

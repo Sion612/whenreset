@@ -106,6 +106,38 @@ test('each new page gets its own status. Explicit source expiry stops the clock 
   expect(calls).toBe(2);
 });
 
+test('the earliest source cutoff stops the snapshot and only a valid refresh restarts it',async ({page}) => {
+  const {status,history}=feedFixture();
+  const calls:string[] = [];
+  const updates = [
+    {...status, fresh_until:'2026-12-19T13:43:02Z', time_assessment:{fresh_until:'2026-12-19T14:00Z'}},
+    {...status, meta:{generated_at:'2026-12-19T13:43:02Z'}, time_assessment:{fresh_until:'2026-12-19T13:43:30'}},
+    {...status, meta:{generated_at:'2026-12-19T13:43:02Z'}, fresh_until:'2026-12-19T13:44Z'},
+  ];
+  await page.route(/^https?:/, route=>{
+    const request = route.request().url();
+    calls.push(request);
+    return route.fulfill({headers:cors,json:request===statusUrl ? updates.shift() : history});
+  });
+  await freeze(page);
+  await page.goto(url);
+  await expect(page.locator('#distance')).toHaveText('10:22:00');
+  await page.clock.fastForward(301_000);
+  await expect(page.locator('#distance')).toHaveText('10:16:59');
+  await page.clock.fastForward(1000);
+  await expect(page.locator('#distance')).toHaveText('待刷新核对');
+  await expect(page.locator('#latest-result')).toBeHidden();
+  await page.locator('#fetch').click();
+  await expect(page.locator('#fetch')).toBeEnabled();
+  await expect(page.locator('#distance')).toHaveText('待刷新核对');
+  await expect(page.locator('#latest-result')).toBeHidden();
+  await expect(page.locator('#latest-text')).toHaveText(post);
+  await page.locator('#fetch').click();
+  await expect(page.locator('#distance')).toHaveText('10:16:58');
+  const historyUrl='https://codex-resets.com/api/v1/resets?limit=20';
+  expect(calls).toEqual([statusUrl,statusUrl,historyUrl,statusUrl,historyUrl]);
+});
+
 test('an expired public clock never adopts a saved personal target', async ({page}) => {
   const {status} = feedFixture();
   const data = {...status, time_assessment:{fresh_until:'2026-12-19T13:38:02Z'}};

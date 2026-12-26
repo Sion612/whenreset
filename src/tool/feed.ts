@@ -98,6 +98,13 @@ export function superseded(scheduled: PublicNotice | null, items: (PublicNotice 
       Temporal.Instant.compare(item.announced, scheduled.announced) > 0))));
 }
 
+// A missing cutoff allows a timestamped snapshot. An explicit but invalid
+// cutoff cannot authorize any countdown, even when another source is fresh.
+function sourceExpiry(value: unknown): number {
+  if (value == null) return Infinity;
+  return readInstant(value)?.epochMilliseconds ?? -Infinity;
+}
+
 export function readFeed(payload: unknown, records?: unknown): Feed | null {
   const root = object(payload);
   const data = object(root?.data);
@@ -114,8 +121,7 @@ export function readFeed(payload: unknown, records?: unknown): Feed | null {
   const historyUpdated = archive?.updated ?? null;
   const withdrawn = timeline?.retires_current_schedule === true || assessment?.state === 'newer_record' ||
     superseded(scheduled, [latest,...history]);
-  const explicitExpiry = readInstant(assessment?.fresh_until ?? root.fresh_until);
-  const validUntil = explicitExpiry?.epochMilliseconds ?? Infinity;
+  const validUntil = Math.min(sourceExpiry(root.fresh_until), sourceExpiry(assessment?.fresh_until));
   const expires = Math.min(updated.epochMilliseconds + 300_000, validUntil);
   const stale = root.stale === true || assessment?.stale === true ||
     ['stale', 'needs_review'].includes(String(assessment?.state)) ||
