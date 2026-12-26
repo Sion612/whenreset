@@ -204,7 +204,10 @@ Only a fresh response can start the clock. Five minutes after the data
 timestamp, the main view displays the last check time and keeps counting
 down locally to that snapshot. Use **Refresh** to check for changes. An
 explicit source expiry, a failed refresh or a withdrawn schedule stops the
-clock. Reaching the target prompts confirmation. Separately saved online posts
+clock. If the feed and its time assessment specify different expiry times,
+the earlier one applies. An invalid expiry leaves the post visible and pauses
+the clock until a valid refresh.
+Reaching the target prompts confirmation. Separately saved online posts
 require a fresh lookup after expiry. Each request has an eight-second timeout.
 Rate limits respect `Retry-After`. There is no automatic retry.
 See [TIBO's API and attribution guidance](https://tibo.cc/guide/api) and
