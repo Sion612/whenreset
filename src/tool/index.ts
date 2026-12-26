@@ -226,7 +226,9 @@ function paint() {
   const announcement = manual ?? view?.clock;
   const candidate = !inspecting && result && !('error' in result) ? result : null;
   const pending = !inspecting && ((bulletin.editing && !announcement) || !!(result && 'error' in result));
-  const active = announcement ?? candidate ?? (pending || inspecting ? undefined : notices.get(slot.value));
+  // The public view still owns the dial when its schedule expires.
+  const showPersonal = !view && !pending && !inspecting && !announcement && !candidate;
+  const active = announcement ?? candidate ?? (showPersonal ? notices.get(slot.value) : undefined);
   const instant = active?.instant ?? Temporal.Instant.fromEpochMilliseconds(now);
   const local = instant.toZonedDateTimeISO(zone);
   const utc = instant.toZonedDateTimeISO('UTC');
@@ -274,7 +276,7 @@ function paint() {
     text(name, [...slot.options].find(option => option.value === key)!.text);
     text(remove, t('移除', 'Remove'));
     remove.setAttribute('aria-label', t('移除', 'Remove ') + name.textContent);
-    row.querySelector('button')!.setAttribute('aria-pressed', String(!announcement && !pending && !candidate && key === slot.value));
+    row.querySelector('button')!.setAttribute('aria-pressed', String(showPersonal && key === slot.value));
     text(time, entry.approximate && ms <= 0 ? '' : (entry.approximate ? t('约 ', '≈ ') : '') +
       `${z.toPlainDate()} ${hm(z)} · ${utcOffset(z.offset)}`);
     text(distance, distanceOf(entry, now));

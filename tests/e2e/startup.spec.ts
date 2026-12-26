@@ -106,6 +106,34 @@ test('each new page gets its own status. Explicit source expiry stops the clock 
   expect(calls).toBe(2);
 });
 
+test('an expired public clock never adopts a saved personal target', async ({page}) => {
+  const {status} = feedFixture();
+  const data = {...status, time_assessment:{fresh_until:'2026-12-19T13:38:02Z'}};
+  await page.route(/^https?:/, route => route.fulfill({headers:cors, json:data}));
+  await freeze(page);
+  await page.goto(url);
+  await expect(page.locator('#clock')).toHaveText('00:00');
+  await page.locator('#notice').fill('1h');
+  await page.selectOption('#window', 'weekly');
+  await page.locator('#apply').click();
+  const weekly = page.locator('[data-key=weekly]');
+  await expect(weekly).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('#community summary').first().click();
+  await page.locator('#return-latest').click();
+  await expect(page.locator('#clock')).toHaveText('00:00');
+  await expect(weekly).toHaveAttribute('aria-pressed', 'false');
+
+  await page.clock.fastForward(2000);
+  await expect(page.locator('#distance')).toHaveText('待刷新核对');
+  await expect(page.locator('#face-title')).toHaveText('当前时间');
+  await expect(page.locator('#clock')).toHaveText('13:38');
+  await expect(weekly).toHaveAttribute('aria-pressed', 'false');
+  await expect(weekly).toContainText('14:38');
+  await weekly.click();
+  await expect(weekly).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#clock')).toHaveAttribute('datetime', '2026-12-19T14:38:00Z');
+});
+
 test('missing, unconfirmed, expired, stale or archived posts never turn a prediction or a banked record into a clock',async ({page}) => {
   const {status,scheduled} = feedFixture();
   const feeds = [
