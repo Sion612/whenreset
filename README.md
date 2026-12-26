@@ -4,9 +4,9 @@
 
 **[Open the calculator](https://sion612.github.io/whenreset/)** ·
 [Manual calculator without public lookups](https://sion612.github.io/whenreset/offline/) ·
-[Download the preview](https://github.com/Sion612/whenreset/releases/tag/v0.2.0-preview.6)
+[Download the preview](https://github.com/Sion612/whenreset/releases/tag/v0.2.0-preview.7)
 
-**v0.2.0-preview.6** · Open `WhenReset.html` to
+**v0.2.0-preview.7** · Open `WhenReset.html` to
 see the latest public Tibo announcement. When a current schedule can be verified,
 the clock shows your local date, time, UTC offset and a countdown in seconds.
 No paste or button press is needed. WhenReset also ships as a Chrome MV3 extension
@@ -25,12 +25,14 @@ and offline extension omit the lookup code and optional site permission.
 
 | Edition | Single HTML file | Chrome extension |
 | --- | --- | --- |
-| Public announcements and manual entry | [Download HTML](https://github.com/Sion612/whenreset/releases/download/v0.2.0-preview.6/WhenReset.html) | [Download ZIP](https://github.com/Sion612/whenreset/releases/download/v0.2.0-preview.6/whenreset-0.2.0-preview.6.zip) |
-| Offline, manual entry only | [Download HTML](https://github.com/Sion612/whenreset/releases/download/v0.2.0-preview.6/WhenReset-offline.html) | [Download ZIP](https://github.com/Sion612/whenreset/releases/download/v0.2.0-preview.6/whenreset-0.2.0-preview.6-offline.zip) |
+| Public announcements and manual entry | [Download HTML](https://github.com/Sion612/whenreset/releases/download/v0.2.0-preview.7/WhenReset.html) | [Download ZIP](https://github.com/Sion612/whenreset/releases/download/v0.2.0-preview.7/whenreset-0.2.0-preview.7.zip) |
+| Offline, manual entry only | [Download HTML](https://github.com/Sion612/whenreset/releases/download/v0.2.0-preview.7/WhenReset-offline.html) | [Download ZIP](https://github.com/Sion612/whenreset/releases/download/v0.2.0-preview.7/whenreset-0.2.0-preview.7-offline.zip) |
 
-[Verify the downloads](https://github.com/Sion612/whenreset/releases/download/v0.2.0-preview.6/SHA256SUMS.txt)
+[Verify the downloads](https://github.com/Sion612/whenreset/releases/download/v0.2.0-preview.7/SHA256SUMS.txt)
 or [build from source](#development). The hosted manual edition still needs a
 page request to GitHub Pages. Save its HTML file for use without a connection.
+
+[Check a single download in PowerShell and verify a time label](docs/check-download.md)
 
 ![A synthetic public announcement displayed in Beijing time](docs/announcement-en.png)
 
@@ -214,7 +216,7 @@ See [TIBO's API and attribution guidance](https://tibo.cc/guide/api) and
 review the providers' redistribution terms before publishing.
 
 For a strict offline copy open `WhenReset-offline.html` or extract
-`artifacts/whenreset-0.2.0-preview.6-offline.zip`.
+`artifacts/whenreset-0.2.0-preview.7-offline.zip`.
 
 ## Synthetic examples
 
@@ -237,7 +239,7 @@ For example, `Resets at 2026-07-01T23:30:00Z` gains the label
 ## Load the extension
 
 1. Use Chrome 116 or later. Choose the built `dist/` directory, or extract
-   `artifacts/whenreset-0.2.0-preview.6.zip` and check that `manifest.json`
+   `artifacts/whenreset-0.2.0-preview.7.zip` and check that `manifest.json`
    is at its root. A SHA-256 sidecar sits next to the archive.
 2. Open `chrome://extensions/`, enable **Developer mode**, select **Load
    unpacked** and point it at that directory.
